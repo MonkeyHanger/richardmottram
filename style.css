@@ -1,0 +1,267 @@
+/* 
+    Theme for RichardMottram.com created by Richard Mottram, Aug 2014.
+    Modernised Dec 2025: responsive grid gallery, fluid images, accessibility and layout fixes.
+*/
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    background-image: url('images/bg.png');
+    color: #000305;
+    font-size: 87.5%;
+    font-family: Arial, 'Lucida Sans Unicode', sans-serif;
+    line-height: 1.5;
+    text-align: left;
+    margin: 0;
+}
+
+/* Fluid images so nothing overflows on small screens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:link, a:visited {
+    color: #CF5C3F;
+}
+
+a:hover, a:active {
+    background-color: #CF5C3F;
+    color: #FFF;
+}
+
+.body {
+    margin: 0 auto;
+    width: 70%;
+    clear: both;
+}
+
+.mainHeader img {
+    width: 100%;
+    height: auto;
+    margin: 2% 0;
+}
+
+.mainHeader nav {
+    background-color: #666;
+    border-radius: 5px;
+}
+
+/* Clearfix so the nav background wraps its floated links (no fixed height needed) */
+.mainHeader nav ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.mainHeader nav ul::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.mainHeader nav ul li {
+    float: left;
+    display: inline;
+}
+
+.mainHeader nav a:link, .mainHeader nav a:visited {
+    color: #FFF;
+    display: inline-block;
+    padding: 10px 25px;
+}
+
+.mainHeader nav a:hover, .mainHeader nav a:active,
+.mainHeader nav .active a:link, .mainHeader nav .active a:visited {
+    background-color: #CF5C3F;
+    text-shadow: none;
+}
+
+.mainHeader nav ul li a {
+    border-radius: 5px;
+}
+
+.mainContent {
+    line-height: 25px;
+    border-radius: 5px;
+}
+
+.content {
+    width: 70%;
+    float: left;
+}
+
+.topContent {
+    background-color: #FFF;
+    border-radius: 5px;
+    padding: 3% 5%;
+    margin-top: 2px;
+}
+
+.Top-sidebar, .Middle-sidebar, .Bottom-sidebar {
+    width: 25%;
+    float: left;
+    background-color: #FFF;
+    border-radius: 5px;
+    margin-left: 3%;
+    margin-top: 2%;
+    margin-bottom: 2%;
+    padding: 2% 3%;
+}
+
+.post-info {
+    font-style: italic;
+    color: #999;
+    font-size: 85%;
+}
+
+.mainFooter {
+    clear: both;
+    width: 100%;
+    border-radius: 5px;
+    background-color: #666;
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+.mainFooter p {
+    width: 92%;
+    margin: 2% auto;
+    color: #FFF;
+}
+
+/* ---------- Article extras (sub-headings, lists, code) ---------- */
+
+.topContent h3 {
+    margin: 1.2em 0 0.4em;
+}
+
+.topContent ul,
+.topContent ol {
+    margin: 0.5em 0 1em;
+    padding-left: 1.4em;
+}
+
+.topContent li {
+    margin-bottom: 0.4em;
+}
+
+.topContent code {
+    background-color: #EEE;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 90%;
+    word-break: break-word;
+}
+
+.topContent pre {
+    background-color: #EEE;
+    border-radius: 6px;
+    padding: 12px;
+    overflow-x: auto;
+    margin: 0.5em 0 1em;
+}
+
+.topContent pre code {
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    word-break: normal;
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 2%;
+}
+
+.gallery {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.gallery:hover {
+    border: 1px solid #777;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.desc {
+    padding: 15px;
+    text-align: center;
+    font-style: italic;
+    color: #FFF;
+}
+
+/* ---------- Spotify embed ---------- */
+
+.spotify-embed {
+    border: 0;
+    border-radius: 12px;
+    max-width: 100%;
+}
+
+/* ---------- Tablet and below: stack content and sidebars ---------- */
+
+@media only screen and (max-width: 1100px) {
+    .content {
+        width: 100%;
+    }
+
+    .Top-sidebar, .Middle-sidebar, .Bottom-sidebar {
+        width: 100%;
+        margin: 2% 0;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media only screen and (max-width: 600px) {
+    .body {
+        width: 90%;
+        font-size: 95%;
+    }
+
+    .mainHeader nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .mainHeader nav a:link, .mainHeader nav a:visited {
+        padding: 10px 25px;
+        display: block;
+    }
+
+    .content {
+        margin-top: 2%;
+    }
+
+    .post-info {
+        display: none;
+    }
+
+    .topContent {
+        margin-bottom: 3%;
+    }
+}

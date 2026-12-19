@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Richard Mottram</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Richard Mottram's personal website - photography, gaming, movies and metal." />
+    <meta property="og:title" content="Richard Mottram" />
+    <meta property="og:description" content="Richard Mottram's personal website - photography, gaming, movies and metal." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.richardmottram.com/" />
+    <meta property="og:image" content="https://www.richardmottram.com/images/img07.jpg" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="body">
+
+    <header class="mainHeader">
+        <img src="images/img07.jpg" alt="Richard Mottram website banner" />
+
+        <nav aria-label="Main navigation"><ul>
+            <li class="active"><a href="index.html">Home</a></li>
+            <li class="link"><a href="Gallery.html">Gallery</a></li>
+        </ul></nav>
+    </header>
+
+    <main>
+        <div class="mainContent">
+            <div class="content">
+
+                <article class="topContent">
+                    <header>
+                        <h2>Updating this site with AI: Strata, Pi and Qwen4</h2>
+                    </header>
+
+                    <section>
+                        <p>I've been using AI to help build and maintain this website, and the whole setup runs locally on my own machine — no cloud services involved. Here's what I use and how you can get it running yourself.</p>
+
+                        <h3>The tools</h3>
+                        <ul>
+                            <li><a href="https://pi.dev" target="_blank" rel="noopener noreferrer">Pi</a> — a minimal, extensible coding agent that runs in your terminal and edits your project files directly.</li>
+                            <li><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener noreferrer">Strata</a> — a local model server that runs the AI model on your own machine.</li>
+                            <li><a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B</a> — the AI model that does the thinking, available on Hugging Face.</li>
+                        </ul>
+
+                        <h3>Getting it running in the Terminal</h3>
+                        <ol>
+                            <li>Install Node.js (version 22.19 or newer).</li>
+                            <li>Install Pi. In PowerShell: <code>irm https://pi.dev/install.ps1 | iex</code> — or via npm: <code>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</code>.</li>
+                            <li>Install Strata. In PowerShell: <code>irm -TimeoutSec 120 https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex</code>.</li>
+                            <li>Get the Qwen4-35B-A3B model from <a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</li>
+                            <li>Tell Pi about your local model by adding Strata to <code>~/.pi/agent/models.json</code>:</li>
+                        </ol>
+
+                        <pre><code>{
+  "providers": {
+    "strata": {
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "strata-local",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+          "name": "Qwen4-35B-A3B (Strata, local)",
+          "input": ["text", "image"]
+        }
+      ]
+    }
+  }
+}</code></pre>
+
+                        <ol start="6">
+                            <li>Start Strata, then run <code>pi</code> in your project folder and give it a task.</li>
+                        </ol>
+
+                        <p>And that's the whole workflow — Pi reads and edits the website files for me, which is exactly how I've been keeping this site up to date.</p>
+                    </section>
+
+                    <footer>
+                        <p class="post-info">This post was written by Richard Mottram on December 19th, 2026.</p>
+                    </footer>
+                </article>
+
+                <article class="topContent">
+                    <header>
+                        <h2>Welcome, little Luella</h2>
+                    </header>
+
+                    <section>
+                        <p>I'm thrilled to share some happy news: my new niece, Luella, was born on November 29th, 2026. Welcome to the world, little Luella!</p>
+                    </section>
+
+                    <footer>
+                        <p class="post-info">This post was written by Richard Mottram on November 29th, 2026.</p>
+                    </footer>
+                </article>
+
+                <article class="topContent">
+                    <header>
+                        <h2>Welcome to my website</h2>
+                    </header>
+
+                    <section>
+                        <figure>
+                            <img src="images/Family/copilot_image_1749879781125.jpeg" alt="Richard with Belle" width="600" height="500" />
+                            <figcaption>This is me with Belle. The image has been generated by MS Copilot in the style of Studio Ghibli.</figcaption>
+                        </figure>
+                    </section>
+
+                    <footer>
+                        <p class="post-info">This post was written by Richard Mottram on June 17th, 2025.</p>
+                    </footer>
+                </article>
+
+                <article class="topContent">
+                    <header>
+                        <h2>Games</h2>
+                    </header>
+
+                    <section>
+                        <p><a href="https://sk1ds.itch.io/outrun-clone">Turbo Outrun Reimagined</a></p>
+                        <p><a href="https://bbcmicro.co.uk/index.php">BBC Micro Games</a></p>
+                        <p><a href="https://www.elizium.nu/scripts/lemmings/index.php?p=23911&t=26555">Lemmings</a></p>
+                        <p><a href="https://www.zvitor.com/games.html">Zvitor Games</a></p>
+                        <p><a href="https://evilempire.itch.io/supervhs">SuperVHS</a></p>
+                        <p><a href="https://jslegend.itch.io/duck-hunter">Duck Hunter</a></p>
+                        <p><a href="https://itizso.itch.io/retrofab">RetroFab Games</a></p>
+                        <p><a href="https://www.visitoregon.com/the-oregon-trail-game-online/">Oregon Trails</a></p>
+                        <p><a href="https://john-lay.itch.io/zeldas-adventure">Zelda's Adventure</a></p>
+                        <p><a href="http://www.abandonia.com">Abandonia</a></p>
+                    </section>
+
+                    <footer>
+                        <p class="post-info">This post was written by Richard Mottram on June 17th, 2025.</p>
+                    </footer>
+                </article>
+
+            </div>
+        </div>
+
+        <aside class="Top-sidebar">
+            <article>
+                <h2>Bio</h2>
+                <a href="mailto:email@richardmottram.com">Contact me</a>
+                <p>My name is Richard Mottram. I enjoy Photography, Gaming, Movies and Metal.</p>
+            </article>
+        </aside>
+
+        <aside class="Middle-sidebar">
+            <article>
+                <h2>Favourite Websites</h2>
+                <ul>
+                    <li><a href="https://steamdeckhq.com/" target="_blank" rel="noopener noreferrer">Steam Deck HQ</a></li>
+                    <li><a href="https://account.creative-assembly.com/en/login" target="_blank" rel="noopener noreferrer">Creative Assembly Logon</a></li>
+                    <li><a href="https://www.twitch.tv/potasticp/videos?filter=archives&sort=time" target="_blank" rel="noopener noreferrer">Twitch - PotasticPanda</a></li>
+                    <li><a href="https://shop.2000ad.com/catalogue/graphic-novels" target="_blank" rel="noopener noreferrer">2000AD Shop</a></li>
+                </ul>
+            </article>
+        </aside>
+
+        <aside class="Bottom-sidebar">
+            <article>
+                <h2>Spotify</h2>
+                <iframe class="spotify-embed" title="Spotify playlist" src="https://open.spotify.com/embed/playlist/1JLEXy2eEyzHpqv7F6MdbE?utm_source=generator" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </article>
+            <article>
+                <h2>Youtube</h2>
+                <ul>
+                    <li><a href="https://www.youtube.com/user/BravestarrOfficial?app=desktop" target="_blank" rel="noopener noreferrer">Bravestar</a></li>
+                    <li><a href="https://www.youtube.com/user/WEP?app=desktop" target="_blank" rel="noopener noreferrer">Voltron</a></li>
+                    <li><a href="https://www.youtube.com/user/dangermouse?app=desktop" target="_blank" rel="noopener noreferrer">Danger Mouse</a></li>
+                    <li><a href="https://www.youtube.com/playlist?list=PLSGiox8oS2IaXtDynCozASS3N2aVU83X8" target="_blank" rel="noopener noreferrer">Jayce and The Wheeled Warriors</a></li>
+                </ul>
+            </article>
+        </aside>
+    </main>
+
+    <footer class="mainFooter">
+        <p>Copyright © Richard Mottram 2014–2026</p>
+    </footer>
+</body>
+
+</html>
